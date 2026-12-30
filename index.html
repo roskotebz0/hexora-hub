@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hexora Hub | Hub de scripts Roblox</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],mono:['JetBrains Mono','monospace']}}}}
+</script>
+<style>
+body{background:#09090b;color:#e4e4e7}
+section{scroll-margin-top:80px}
+.card{background:rgba(18,18,21,.75);border:1px solid #27272a;border-radius:16px;backdrop-filter:blur(12px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1.25rem;border-radius:10px;font-weight:600;border:1px solid #27272a;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(139,92,246,.55)}
+.accent{background:linear-gradient(100deg,#8b5cf6,#06b6d4);color:#09090b;border:0}
+.reveal{opacity:0;transform:translateY(20px);transition:.6s}
+.reveal.visible{opacity:1;transform:none}
+.switch{width:38px;height:22px;border-radius:99px;background:#3f3f46;position:relative;transition:.2s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.switch[aria-checked="true"]{background:#8b5cf6;box-shadow:0 0 12px #8b5cf6}
+.switch[aria-checked="true"]::after{left:19px}
+input[type=range]{width:100%;accent-color:#8b5cf6}
+:focus-visible{outline:2px solid #06b6d4;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body class="font-sans antialiased">
+
+<!-- Logo hexagonal réutilisable -->
+<svg class="hidden">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+</svg>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="logo" viewBox="0 0 32 32">
+    <path d="M16 2 28 9v14l-12 7L4 23V9Z" fill="none" stroke="#8b5cf6" stroke-width="2.5"/>
+    <path d="M11 10v12M21 10v12M11 16h10" stroke="#06b6d4" stroke-width="2.5"/>
+  </symbol>
+</svg>
+
+<!-- ===== NAVBAR ===== -->
+<header class="sticky top-0 z-40 bg-[#09090b]/85 backdrop-blur border-b border-zinc-800">
+  <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+    <a href="#accueil" class="flex items-center gap-2 font-extrabold text-lg"><svg class="w-8 h-8"><use href="#logo"/></svg>Hexora Hub</a>
+    <div class="order-3 md:order-none w-full md:w-auto flex gap-5 overflow-x-auto text-sm text-zinc-400 [&>a:hover]:text-white">
+      <a href="#accueil">Accueil</a><a href="#scripts">Scripts</a><a href="#apercu">Aperçu UI</a><a href="#statut">Statut</a><a href="#faq">FAQ</a>
+    </div>
+    <a data-discord class="btn text-sm !py-2" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i>Rejoindre Discord</a>
+  </nav>
+</header>
+
+<main class="max-w-6xl mx-auto px-4">
+
+<!-- ===== HERO ===== -->
+<section id="accueil" class="py-20 text-center">
+  <p class="inline-block card !rounded-full px-4 py-1 text-sm">🟢 Undetected • v2.4 Online</p>
+  <h1 class="mt-6 text-4xl md:text-6xl font-extrabold tracking-tight max-w-3xl mx-auto">Rapide, stable et discret : Hexora Hub joue dans une autre ligue.</h1>
+  <p class="mt-5 text-zinc-400 max-w-xl mx-auto">Un seul loadstring pour lancer tous tes scripts, avec une interface claire et des mises à jour régulières.</p>
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <button class="btn accent" data-copy="main"><i class="fa-regular fa-copy"></i>Copier le Loadstring</button>
+    <a href="#scripts" class="btn">Explorer les scripts</a>
+  </div>
+</section>
+
+<!-- ===== APERÇU UI ===== -->
+<section id="apercu" class="reveal pb-20">
+  <div class="card overflow-hidden max-w-3xl mx-auto shadow-[0_0_80px_-20px_#8b5cf6]">
+    <div class="flex items-center gap-2 px-4 py-3 border-b border-zinc-800 text-sm font-semibold">
+      <svg class="w-5 h-5"><use href="#logo"/></svg>Hexora Hub - Emergency Port Marie
+    </div>
+    <div class="flex flex-col sm:flex-row min-h-[280px]">
+      <div id="tabs" class="flex sm:flex-col gap-1 p-2 sm:w-36 overflow-x-auto border-b sm:border-b-0 sm:border-r border-zinc-800 text-sm"></div>
+      <div id="panel" class="flex-1 p-4 space-y-3"></div>
+    </div>
+  </div>
+  <p class="text-center text-xs text-zinc-500 mt-3">Démo visuelle : rien n'est exécuté.</p>
+</section>
+
+<!-- ===== CATALOGUE ===== -->
+<section id="scripts" class="reveal py-16">
+  <h2 class="text-3xl font-extrabold">Jeux supportés</h2>
+  <div class="mt-5 flex flex-wrap gap-2">
+    <input id="search" type="search" placeholder="Rechercher un jeu" aria-label="Rechercher un jeu" class="card !rounded-lg px-4 py-2 flex-1 min-w-[180px]">
+    <button class="btn filter accent" data-f="all">Tous</button>
+    <button class="btn filter" data-f="pop">Populaires</button>
+    <button class="btn filter" data-f="new">Nouveaux</button>
+  </div>
+  <div id="grid" class="mt-6 grid md:grid-cols-2 gap-5"></div>
+  <p id="empty" class="hidden mt-6 text-zinc-400">Aucun jeu trouvé. Essaie un autre nom ou le filtre « Tous ».</p>
+</section>
+
+<!-- ===== AVANTAGES / STATUT ===== -->
+<section id="statut" class="reveal py-16">
+  <h2 class="text-3xl font-extrabold">Avantages et compatibilité</h2>
+  <div id="perks" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="reveal py-16 max-w-3xl mx-auto">
+  <h2 class="text-3xl font-extrabold mb-6">Questions fréquentes</h2>
+  <div id="faqList" class="space-y-3"></div>
+</section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="border-t border-zinc-800 py-8 px-4 text-center text-sm text-zinc-500">
+  <div class="flex justify-center items-center gap-2 text-white font-bold"><svg class="w-6 h-6"><use href="#logo"/></svg>Hexora Hub</div>
+  <div class="my-4 flex justify-center gap-6 [&>a:hover]:text-white">
+    <a data-discord target="_blank" rel="noopener">Discord</a>
+    <a id="youtube" target="_blank" rel="noopener">YouTube</a>
+    <a id="rscripts" target="_blank" rel="noopener">Rscripts</a>
+  </div>
+  © 2026 Hexora Hub. Tous droits réservés. Non affilié à Roblox Corporation.
+</footer>
+
+<!-- ===== MODALE + TOAST ===== -->
+<dialog id="modal" class="card text-zinc-200 p-6 w-[92%] max-w-lg backdrop:bg-black/70">
+  <h3 id="mTitle" class="text-xl font-bold"></h3>
+  <pre class="mt-4 p-4 rounded-lg bg-black font-mono text-sm text-cyan-300 whitespace-pre-wrap break-all"><code id="mCode"></code></pre>
+  <div class="mt-4 flex gap-2 justify-end">
+    <form method="dialog"><button class="btn">Fermer</button></form>
+    <button class="btn accent" id="mCopy">Copier</button>
+  </div>
+  <p id="mMsg" class="text-sm text-right mt-2 text-cyan-300" aria-live="polite"></p>
+</dialog>
+<div id="toast" role="status" class="fixed bottom-5 left-1/2 -translate-x-1/2 card px-5 py-3 text-sm opacity-0 pointer-events-none transition z-50 w-max max-w-[92%]"></div>
+
+<script>
+/* =============== À MODIFIER ICI =============== */
+const LIENS = {
+  discord: "https://discord.gg/TON-INVITATION",
+  youtube: "https://youtube.com/@TaChaine",
+  rscripts: "https://rscripts.net/"
+};
+const LOADER = 'loadstring(game:HttpGet("https://hexorahub.xyz/loader.lua"))()';
+
+// image : URL de bannière (laisse "" pour le dégradé). Le 1er jeu est mis en avant.
+const JEUX = [
+  { nom:"Emergency Port Marie", tags:["pop"], statut:"Online", image:"",
+    fonctions:["AutoFarm Complet","Vehicle Mods","Player & Loot ESP","Anti-AFK"],
+    code:'loadstring(game:HttpGet("https://hexorahub.xyz/scripts/port-marie.lua"))()' },
+  { nom:"Jeu n°2", tags:["new"], statut:"Online", image:"",
+    fonctions:["AutoFarm","ESP","Téléportation","Anti-AFK"],
+    code:'loadstring(game:HttpGet("https://hexorahub.xyz/scripts/jeu2.lua"))()' },
+  { nom:"Jeu n°3", tags:["new","pop"], statut:"Online", image:"",
+    fonctions:["AutoSell","AutoCollect","Visuals","Misc"],
+    code:'loadstring(game:HttpGet("https://hexorahub.xyz/scripts/jeu3.lua"))()' }
+];
+const AVANTAGES = [
+  ["bolt","Exécution ultra-rapide","0% lag : un chargement léger et fluide."],
+  ["rotate","Mises à jour instantanées","Le loader récupère toujours la dernière version."],
+  ["shield-halved","Protection Anti-Ban intégrée","Réduit les risques sans les supprimer."],
+  ["plug","Compatibilité","Wave, Solara, Synapse Z, Fluxus, Delta et d'autres."]
+];
+const FAQ = [
+  ["Comment lancer Hexora Hub sur Emergency Port Marie ?","Ouvre le jeu, lance ton exécuteur, colle le loadstring du script puis clique sur Execute."],
+  ["Faut-il une clé d'accès ?","À COMPLÉTER : indique ici si une clé est requise et où l'obtenir."],
+  ["Quels exécuteurs fonctionnent ?","Wave, Solara, Synapse Z, Fluxus, Delta et d'autres. La compatibilité peut changer après une mise à jour de Roblox."],
+  ["Comment signaler un bug ?","Ouvre un ticket sur le Discord avec le nom du jeu, ton exécuteur et une capture d'écran."]
+];
+// Onglets de la démo : t = toggle, s = slider [nom, min, max, valeur, unité]
+const ONGLETS = {
+  Main:{t:["Anti-AFK"],s:[["Vitesse de déplacement",16,100,32,""]]},
+  AutoFarm:{t:["AutoFarm","AutoSell"],s:[["Délai d'action",0.1,5,1,"s"]]},
+  Vehicle:{t:["Vehicle Mods"],s:[["Vitesse du véhicule",50,300,120,""]]},
+  Visuals:{t:["ESP","Loot ESP"],s:[["Distance ESP",100,2000,800," m"]]},
+  Misc:{t:["Notifications"],s:[["Transparence du menu",0,80,10,"%"]]}
+};
+/* ============================================== */
+
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+$$('[data-discord]').forEach(a => a.href = LIENS.discord);
+$('#youtube').href = LIENS.youtube; $('#rscripts').href = LIENS.rscripts;
+
+// Copie (avec solution de secours) et notification
+let timer;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.style.opacity = 1;
+  clearTimeout(timer); timer = setTimeout(() => t.style.opacity = 0, 2500);
+}
+async function copier(texte){
+  let ok = true;
+  try { await navigator.clipboard.writeText(texte); }
+  catch {
+    const z = document.createElement('textarea'); z.value = texte;
+    ($('#modal').open ? $('#modal') : document.body).appendChild(z);
+    z.select(); ok = document.execCommand('copy'); z.remove();
+  }
+  const msg = ok ? "Loadstring copié dans le presse-papiers !" : "Copie impossible : sélectionne le code à la main.";
+  toast(msg); $('#mMsg').textContent = $('#modal').open ? msg : "";
+}
+$('[data-copy="main"]').onclick = () => copier(LOADER);
+
+// Démo interactive (l'état est conservé entre les onglets)
+const etat = {};
+function onglet(nom){
+  $('#tabs').innerHTML = Object.keys(ONGLETS).map(n =>
+    `<button data-tab="${n}" class="px-3 py-2 rounded-lg text-left ${n===nom?'bg-violet-500/20 text-white':'text-zinc-400'}">${n}</button>`).join('');
+  const o = ONGLETS[nom];
+  $('#panel').innerHTML = o.t.map(n =>
+    `<div class="flex justify-between items-center p-3 rounded-lg bg-zinc-900"><span>${n}</span><button class="switch" role="switch" aria-label="${n}" aria-checked="${!!etat[n]}"></button></div>`).join('')
+  + o.s.map(([n,min,max,v,u]) =>
+    `<label class="block p-3 rounded-lg bg-zinc-900"><span class="flex justify-between"><span>${n}</span><b class="font-mono text-cyan-300">${etat[n]??v}${u}</b></span><input type="range" data-n="${n}" data-u="${u}" min="${min}" max="${max}" step="${min<1&&max<10?0.1:1}" value="${etat[n]??v}"></label>`).join('');
+  $$('[data-tab]').forEach(b => b.onclick = () => onglet(b.dataset.tab));
+  $$('.switch').forEach(b => b.onclick = () => {
+    const n = b.getAttribute('aria-label'); etat[n] = !etat[n]; b.setAttribute('aria-checked', etat[n]);
+  });
+  $$('#panel input').forEach(i => i.oninput = () => {
+    etat[i.dataset.n] = i.value; i.parentElement.querySelector('b').textContent = i.value + i.dataset.u;
+  });
+}
+onglet('AutoFarm');
+
+// Catalogue : recherche + filtres
+let filtre = 'all';
+function catalogue(){
+  const q = $('#search').value.toLowerCase();
+  const liste = JEUX.map((j,i) => ({...j,i})).filter(j => j.nom.toLowerCase().includes(q) && (filtre==='all' || j.tags.includes(filtre)));
+  $('#empty').classList.toggle('hidden', liste.length > 0);
+  $('#grid').innerHTML = liste.map(j => `
+    <article class="card overflow-hidden flex flex-col transition hover:border-violet-500 ${j.i===0?'md:col-span-2':''}">
+      <div class="${j.i===0?'h-44':'h-28'} flex items-end p-4 bg-cover bg-center" style="background-image:${j.image?`url('${j.image}')`:'repeating-linear-gradient(120deg,transparent 0 28px,#ffffff0d 28px 30px),linear-gradient(120deg,#4c1d95,#0e7490)'}">
+        ${j.i===0?'<span class="bg-black/70 rounded-full px-3 py-1 text-xs font-semibold">⭐ Featured / Populaire</span>':''}
+      </div>
+      <div class="p-5 flex-1 flex flex-col gap-4">
+        <div class="flex justify-between gap-2"><h3 class="text-xl font-bold">${j.nom}</h3><span class="text-emerald-400 text-sm">● ${j.statut}</span></div>
+        <ul class="grid grid-cols-2 gap-2 text-sm text-zinc-400 flex-1">${j.fonctions.map(f=>`<li>✓ ${f}</li>`).join('')}</ul>
+        <button class="btn ${j.i===0?'accent':''}" data-get="${j.i}">Obtenir le script</button>
+      </div>
+    </article>`).join('');
+  $$('[data-get]').forEach(b => b.onclick = () => {
+    const j = JEUX[b.dataset.get];
+    $('#mTitle').textContent = j.nom; $('#mCode').textContent = j.code; $('#mMsg').textContent = "";
+    $('#modal').showModal();
+  });
+}
+$('#search').oninput = catalogue;
+$$('.filter').forEach(b => b.onclick = () => {
+  filtre = b.dataset.f;
+  $$('.filter').forEach(x => x.classList.toggle('accent', x === b)); catalogue();
+});
+$('#mCopy').onclick = () => copier($('#mCode').textContent);
+catalogue();
+
+$('#perks').innerHTML = AVANTAGES.map(([i,t,d]) =>
+  `<div class="card p-5"><i class="fa-solid fa-${i} text-2xl text-violet-400"></i><h3 class="font-bold mt-3">${t}</h3><p class="text-sm text-zinc-400 mt-1">${d}</p></div>`).join('');
+$('#faqList').innerHTML = FAQ.map(([q,r]) =>
+  `<details name="faq" class="card p-4"><summary class="cursor-pointer font-semibold">${q}</summary><p class="mt-3 text-zinc-400">${r}</p></details>`).join('');
+
+// Apparition douce au scroll
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+}));
+$$('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
