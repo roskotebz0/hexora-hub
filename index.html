@@ -31,9 +31,6 @@ input[type=range]{width:100%;accent-color:#8b5cf6}
 <body class="font-sans antialiased">
 
 <!-- Logo hexagonal réutilisable -->
-<svg class="hidden">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
-</svg>
 <svg width="0" height="0" style="position:absolute">
   <symbol id="logo" viewBox="0 0 32 32">
     <path d="M16 2 28 9v14l-12 7L4 23V9Z" fill="none" stroke="#8b5cf6" stroke-width="2.5"/>
@@ -56,12 +53,13 @@ input[type=range]{width:100%;accent-color:#8b5cf6}
 
 <!-- ===== HERO ===== -->
 <section id="accueil" class="py-20 text-center">
-  <p class="inline-block card !rounded-full px-4 py-1 text-sm">🟢 Undetected • v2.4 Online</p>
+  <!-- Badge de statut : à repasser en vert ("Online") seulement quand le script est réellement prêt -->
+  <p class="inline-block card !rounded-full px-4 py-1 text-sm">🟡 En développement • v0.1</p>
   <h1 class="mt-6 text-4xl md:text-6xl font-extrabold tracking-tight max-w-3xl mx-auto">Rapide, stable et discret : Hexora Hub joue dans une autre ligue.</h1>
-  <p class="mt-5 text-zinc-400 max-w-xl mx-auto">Un seul loadstring pour lancer tous tes scripts, avec une interface claire et des mises à jour régulières.</p>
+  <p class="mt-5 text-zinc-400 max-w-xl mx-auto">Le hub est en cours de développement. Le premier script (Emergency Port Marie) arrive bientôt — rejoins le Discord pour suivre l'avancement.</p>
   <div class="mt-8 flex flex-wrap justify-center gap-3">
-    <button class="btn accent" data-copy="main"><i class="fa-regular fa-copy"></i>Copier le Loadstring</button>
-    <a href="#scripts" class="btn">Explorer les scripts</a>
+    <button class="btn" id="heroBtn"><i class="fa-solid fa-hammer"></i>Script en développement</button>
+    <a href="#scripts" class="btn accent">Voir l'avancement</a>
   </div>
 </section>
 
@@ -76,7 +74,7 @@ input[type=range]{width:100%;accent-color:#8b5cf6}
       <div id="panel" class="flex-1 p-4 space-y-3"></div>
     </div>
   </div>
-  <p class="text-center text-xs text-zinc-500 mt-3">Démo visuelle : rien n'est exécuté.</p>
+  <p class="text-center text-xs text-zinc-500 mt-3">Démo visuelle de la future interface : rien n'est exécuté, le script n'existe pas encore.</p>
 </section>
 
 <!-- ===== CATALOGUE ===== -->
@@ -90,6 +88,7 @@ input[type=range]{width:100%;accent-color:#8b5cf6}
   </div>
   <div id="grid" class="mt-6 grid md:grid-cols-2 gap-5"></div>
   <p id="empty" class="hidden mt-6 text-zinc-400">Aucun jeu trouvé. Essaie un autre nom ou le filtre « Tous ».</p>
+  <p class="mt-6 text-sm text-zinc-500">D'autres jeux seront ajoutés au fur et à mesure du développement.</p>
 </section>
 
 <!-- ===== AVANTAGES / STATUT ===== -->
@@ -119,10 +118,10 @@ input[type=range]{width:100%;accent-color:#8b5cf6}
 <!-- ===== MODALE + TOAST ===== -->
 <dialog id="modal" class="card text-zinc-200 p-6 w-[92%] max-w-lg backdrop:bg-black/70">
   <h3 id="mTitle" class="text-xl font-bold"></h3>
-  <pre class="mt-4 p-4 rounded-lg bg-black font-mono text-sm text-cyan-300 whitespace-pre-wrap break-all"><code id="mCode"></code></pre>
+  <div id="mBody" class="mt-4"></div>
   <div class="mt-4 flex gap-2 justify-end">
     <form method="dialog"><button class="btn">Fermer</button></form>
-    <button class="btn accent" id="mCopy">Copier</button>
+    <button class="btn accent hidden" id="mCopy">Copier</button>
   </div>
   <p id="mMsg" class="text-sm text-right mt-2 text-cyan-300" aria-live="polite"></p>
 </dialog>
@@ -131,34 +130,32 @@ input[type=range]{width:100%;accent-color:#8b5cf6}
 <script>
 /* =============== À MODIFIER ICI =============== */
 const LIENS = {
-  discord: "https://discord.gg/fdqCf4GKf4",
+  discord: "https://discord.gg/TON-INVITATION",
   youtube: "https://youtube.com/@TaChaine",
   rscripts: "https://rscripts.net/"
 };
-const LOADER = 'loadstring(game:HttpGet("https://hexorahub.xyz/loader.lua"))()';
 
-// image : URL de bannière (laisse "" pour le dégradé). Le 1er jeu est mis en avant.
+// Jeux : passe "enDeveloppement" à false et renseigne "code" (le vrai loadstring)
+// le jour où le script d'un jeu est terminé et testé.
 const JEUX = [
-  { nom:"Emergency Port Marie", tags:["pop"], statut:"Online", image:"",
+  { nom:"Emergency Port Marie", tags:["pop"], statut:"À venir", image:"",
+    enDeveloppement:true,
     fonctions:["AutoFarm Complet","Vehicle Mods","Player & Loot ESP","Anti-AFK"],
-    code:'loadstring(game:HttpGet("https://hexorahub.xyz/scripts/port-marie.lua"))()' },
-  { nom:"Jeu n°2", tags:["new"], statut:"Online", image:"",
-    fonctions:["AutoFarm","ESP","Téléportation","Anti-AFK"],
-    code:'loadstring(game:HttpGet("https://hexorahub.xyz/scripts/jeu2.lua"))()' },
-  { nom:"Jeu n°3", tags:["new","pop"], statut:"Online", image:"",
-    fonctions:["AutoSell","AutoCollect","Visuals","Misc"],
-    code:'loadstring(game:HttpGet("https://hexorahub.xyz/scripts/jeu3.lua"))()' }
+    code:"" }
+  // Ajoute ici un nouveau jeu une fois son script prêt, sur le même modèle.
 ];
 const AVANTAGES = [
   ["bolt","Exécution ultra-rapide","0% lag : un chargement léger et fluide."],
   ["rotate","Mises à jour instantanées","Le loader récupère toujours la dernière version."],
   ["shield-halved","Protection Anti-Ban intégrée","Réduit les risques sans les supprimer."],
-  ["plug","Compatibilité","Wave, Solara, Synapse Z, Fluxus, Delta et d'autres."]
+  // Honnêteté : tant qu'ils n'ont pas été testés, on ne les annonce pas comme "compatibles".
+  ["plug","Exécuteurs visés (non testés)","Wave, Solara, Synapse Z, Fluxus, Delta... à confirmer au fil des tests."]
 ];
 const FAQ = [
-  ["Comment lancer Hexora Hub sur Emergency Port Marie ?","Ouvre le jeu, lance ton exécuteur, colle le loadstring du script puis clique sur Execute."],
+  ["Le script est-il disponible maintenant ?","Pas encore : Hexora Hub est en plein développement. Le script d'Emergency Port Marie est en cours d'écriture, aucun loadstring n'est encore publié."],
+  ["Comment lancer Hexora Hub sur Emergency Port Marie ?","Dès que le script sera prêt, ouvre le jeu, lance ton exécuteur, colle le loadstring puis clique sur Execute. En attendant, rejoins le Discord pour être prévenu de la sortie."],
   ["Faut-il une clé d'accès ?","À COMPLÉTER : indique ici si une clé est requise et où l'obtenir."],
-  ["Quels exécuteurs fonctionnent ?","Wave, Solara, Synapse Z, Fluxus, Delta et d'autres. La compatibilité peut changer après une mise à jour de Roblox."],
+  ["Quels exécuteurs fonctionneront ?","À confirmer une fois les tests faits. On vise Wave, Solara, Synapse Z, Fluxus, Delta, mais rien n'est garanti tant que ce n'est pas testé."],
   ["Comment signaler un bug ?","Ouvre un ticket sur le Discord avec le nom du jeu, ton exécuteur et une capture d'écran."]
 ];
 // Onglets de la démo : t = toggle, s = slider [nom, min, max, valeur, unité]
@@ -175,7 +172,7 @@ const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s)
 $$('[data-discord]').forEach(a => a.href = LIENS.discord);
 $('#youtube').href = LIENS.youtube; $('#rscripts').href = LIENS.rscripts;
 
-// Copie (avec solution de secours) et notification
+// Toast + copie (utilisée seulement quand un vrai script existe)
 let timer;
 function toast(msg){
   const t = $('#toast'); t.textContent = msg; t.style.opacity = 1;
@@ -192,7 +189,7 @@ async function copier(texte){
   const msg = ok ? "Loadstring copié dans le presse-papiers !" : "Copie impossible : sélectionne le code à la main.";
   toast(msg); $('#mMsg').textContent = $('#modal').open ? msg : "";
 }
-$('[data-copy="main"]').onclick = () => copier(LOADER);
+$('#heroBtn').onclick = () => toast("Le script n'est pas encore disponible. Rejoins le Discord pour suivre l'avancement !");
 
 // Démo interactive (l'état est conservé entre les onglets)
 const etat = {};
@@ -226,14 +223,22 @@ function catalogue(){
         ${j.i===0?'<span class="bg-black/70 rounded-full px-3 py-1 text-xs font-semibold">⭐ Featured / Populaire</span>':''}
       </div>
       <div class="p-5 flex-1 flex flex-col gap-4">
-        <div class="flex justify-between gap-2"><h3 class="text-xl font-bold">${j.nom}</h3><span class="text-emerald-400 text-sm">● ${j.statut}</span></div>
+        <div class="flex justify-between gap-2"><h3 class="text-xl font-bold">${j.nom}</h3><span class="${j.enDeveloppement?'text-amber-400':'text-emerald-400'} text-sm">● ${j.statut}</span></div>
         <ul class="grid grid-cols-2 gap-2 text-sm text-zinc-400 flex-1">${j.fonctions.map(f=>`<li>✓ ${f}</li>`).join('')}</ul>
-        <button class="btn ${j.i===0?'accent':''}" data-get="${j.i}">Obtenir le script</button>
+        <button class="btn ${j.i===0?'accent':''}" data-get="${j.i}">${j.enDeveloppement?"Voir l'avancement":"Obtenir le script"}</button>
       </div>
     </article>`).join('');
   $$('[data-get]').forEach(b => b.onclick = () => {
     const j = JEUX[b.dataset.get];
-    $('#mTitle').textContent = j.nom; $('#mCode').textContent = j.code; $('#mMsg').textContent = "";
+    $('#mTitle').textContent = j.nom; $('#mMsg').textContent = "";
+    if (j.enDeveloppement){
+      $('#mBody').innerHTML = `<p class="text-zinc-300">🚧 Ce script est encore en développement et n'est pas disponible pour l'instant.</p><p class="mt-2 text-sm text-zinc-500">Rejoins le Discord pour suivre l'avancement et être prévenu dès sa sortie.</p>`;
+      $('#mCopy').classList.add('hidden');
+    } else {
+      $('#mBody').innerHTML = `<pre class="p-4 rounded-lg bg-black font-mono text-sm text-cyan-300 whitespace-pre-wrap break-all"><code>${j.code}</code></pre>`;
+      $('#mCopy').classList.remove('hidden');
+      $('#mCopy').onclick = () => copier(j.code);
+    }
     $('#modal').showModal();
   });
 }
@@ -242,7 +247,6 @@ $$('.filter').forEach(b => b.onclick = () => {
   filtre = b.dataset.f;
   $$('.filter').forEach(x => x.classList.toggle('accent', x === b)); catalogue();
 });
-$('#mCopy').onclick = () => copier($('#mCode').textContent);
 catalogue();
 
 $('#perks').innerHTML = AVANTAGES.map(([i,t,d]) =>
